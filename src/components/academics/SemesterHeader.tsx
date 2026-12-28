@@ -3,9 +3,10 @@
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Button, Card, ConfirmDialog, IconButton, Input, Modal, Select } from '@/components/ui';
-import { computeSgpa, useActions } from '@/lib/store';
+import { computeSgpa, newId, useActions } from '@/lib/store';
 import type { GradeBand, Semester } from '@/lib/types';
 import { fmt, fmtTarget } from './helpers';
+import { SEMESTER_TEMPLATES, templateCredits, type SemesterTemplate } from './templates';
 
 function SemesterForm({ formId, initial, onSave }: { formId: string; initial: string; onSave: (name: string) => void }) {
   const [name, setName] = useState(initial);
@@ -33,6 +34,12 @@ export function SemesterDialog({
 }: { mode: 'add' | 'rename' | null; semester?: Semester; count: number; onClose: () => void }) {
   const actions = useActions();
   const formId = useId();
+  const addFromTemplate = (t: SemesterTemplate) => {
+    const semesterId = newId();
+    actions.addSemester({ id: semesterId, name: t.name });
+    for (const c of t.courses) actions.addCourse({ semesterId, name: c.name, credits: c.credits });
+    onClose();
+  };
   return (
     <Modal
       open={mode !== null}
@@ -55,6 +62,16 @@ export function SemesterDialog({
           onClose();
         }}
       />
+      {mode === 'add' && (
+        <div className="mt-5 space-y-2 border-t border-line pt-4">
+          <p className="text-sm text-muted">Or start from a template with the courses already added</p>
+          {SEMESTER_TEMPLATES.map((t) => (
+            <Button key={t.id} variant="secondary" tone="INT" fullWidth onClick={() => addFromTemplate(t)}>
+              {t.name} · {t.courses.length} courses · {templateCredits(t)} credits
+            </Button>
+          ))}
+        </div>
+      )}
     </Modal>
   );
 }
