@@ -8,7 +8,9 @@ import type { GradeBand, Semester } from '@/lib/types';
 import { fmt, fmtTarget } from './helpers';
 import { LAB_BOSSES, LAB_COMPONENTS, SEMESTER_TEMPLATES, templateCredits, type SemesterTemplate } from './templates';
 
-function SemesterForm({ formId, initial, onSave }: { formId: string; initial: string; onSave: (name: string) => void }) {
+function SemesterForm({
+  formId, initial, focusName, onSave,
+}: { formId: string; initial: string; focusName: boolean; onSave: (name: string) => void }) {
   const [name, setName] = useState(initial);
   const [tried, setTried] = useState(false);
   return (
@@ -22,7 +24,7 @@ function SemesterForm({ formId, initial, onSave }: { formId: string; initial: st
       }}
     >
       <Input
-        label="Semester name" value={name} onValueChange={setName} data-autofocus
+        label="Semester name" value={name} onValueChange={setName} data-autofocus={focusName ? '' : undefined}
         error={tried && !name.trim() ? 'Enter a name.' : undefined}
       />
     </form>
@@ -58,8 +60,22 @@ export function SemesterDialog({
         </>
       }
     >
+      {/* Templates come first and the name field takes no focus here, so the phone keyboard
+          does not open over them. */}
+      {mode === 'add' && (
+        <div className="mb-5 space-y-2 border-b border-line pb-5">
+          <p className="text-sm text-muted">Start from a template with the courses already added</p>
+          {SEMESTER_TEMPLATES.map((t) => (
+            <Button key={t.id} variant="secondary" tone="INT" fullWidth onClick={() => addFromTemplate(t)}>
+              {t.name} · {t.courses.length} courses · {templateCredits(t)} credits
+            </Button>
+          ))}
+          <p className="pt-2 text-sm text-muted">Or add an empty semester</p>
+        </div>
+      )}
       <SemesterForm
         formId={formId}
+        focusName={mode === 'rename'}
         initial={mode === 'rename' && semester ? semester.name : `Semester ${count + 1}`}
         onSave={(name) => {
           if (mode === 'rename' && semester) actions.renameSemester({ id: semester.id, name });
@@ -67,16 +83,6 @@ export function SemesterDialog({
           onClose();
         }}
       />
-      {mode === 'add' && (
-        <div className="mt-5 space-y-2 border-t border-line pt-4">
-          <p className="text-sm text-muted">Or start from a template with the courses already added</p>
-          {SEMESTER_TEMPLATES.map((t) => (
-            <Button key={t.id} variant="secondary" tone="INT" fullWidth onClick={() => addFromTemplate(t)}>
-              {t.name} · {t.courses.length} courses · {templateCredits(t)} credits
-            </Button>
-          ))}
-        </div>
-      )}
     </Modal>
   );
 }
