@@ -18,7 +18,7 @@ export const SEMESTER_TEMPLATES: SemesterTemplate[] = [
     name: 'Semester 4',
     courses: [
       { name: 'Critical Thinking (Open Elective 1)', credits: 3 },
-      { name: 'Design Thinking', credits: 1 },
+      { name: 'Design Thinking', credits: 1, lab: true },
       { name: 'Probability and Statistics Theory', credits: 3 },
       { name: 'Computer Organization and Architecture', credits: 4 },
       { name: 'Software Engineering', credits: 3 },
