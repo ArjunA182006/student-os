@@ -95,10 +95,10 @@ describe('actions', () => {
     let d = A.addSemester(db(), { id: 's', name: 'S1' }, c);
     d = A.addCourse(d, { semesterId: 's', id: 'c', name: 'OS', credits: 4 }, c);
     const course = () => d.semesters[0].courses[0];
-    expect(course().components.map((x) => x.weight)).toEqual([30, 20, 50]);
+    expect(course().components.map((x) => x.weight)).toEqual([25, 25, 50]);
     const mid = course().components[0].id;
     d = A.setScore(d, { courseId: 'c', componentId: mid, scored: 99 }, c);
-    expect(course().components[0]).toMatchObject({ scored: 30, scoredOn: TODAY });
+    expect(course().components[0]).toMatchObject({ scored: 25, scoredOn: TODAY });
     d = A.setScore(d, { courseId: 'c', componentId: mid, scored: 20 }, ctx(addDays(TODAY, 3)));
     expect(course().components[0]).toMatchObject({ scored: 20, scoredOn: TODAY });
     d = A.setComponents(d, { courseId: 'c', components: [{ id: mid, name: 'Mid', maxMarks: 25, weight: 40 }, { name: 'End', maxMarks: 100, weight: 60 }] }, c);

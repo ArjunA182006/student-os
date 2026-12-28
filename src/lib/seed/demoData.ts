@@ -86,14 +86,14 @@ const lift = (name: string, weightKg: number, ...reps: number[]): ExerciseEntry 
 });
 
 function demoCourses(today: ISODate): Course[] {
-  // id, name, code, credits, mid (of 30), internals (of 20), days to end-sem, topics done, topics
+  // id, name, code, credits, mid (of 25), internals (of 25), days to end-sem, topics done, topics
   const seeds: [string, string, string, number, number, number | null, number, number, string[]][] = [
-    ['os', 'Operating Systems', 'CS301', 4, 26, 18, 16, 3, ['Process scheduling', 'Deadlocks', 'Memory management', 'Virtual memory', 'File systems', 'Disk scheduling']],
-    ['dbms', 'Database Management Systems', 'CS302', 4, 27, 17, 19, 4, ['ER modelling', 'Relational algebra', 'Normalisation', 'Transactions', 'Indexing & B+ trees', 'Recovery']],
-    ['cn', 'Computer Networks', 'CS303', 3, 8, null, 22, 1, ['Data link layer', 'Routing algorithms', 'TCP congestion control', 'DNS & HTTP', 'Network security']],
-    ['daa', 'Design & Analysis of Algorithms', 'CS304', 4, 25, 18, 25, 2, ['Divide & conquer', 'Greedy', 'Dynamic programming', 'Graph algorithms', 'NP-completeness']],
-    ['se', 'Software Engineering', 'CS305', 3, 24, null, 28, 0, ['SDLC models', 'Requirements & SRS', 'UML', 'Testing strategies']],
-    ['lab', 'Networks & DBMS Lab', 'CS351', 2, 28, 19, 12, 2, ['SQL practice set', 'Socket programming', 'Viva prep']],
+    ['os', 'Operating Systems', 'CS301', 4, 22, 22, 16, 3, ['Process scheduling', 'Deadlocks', 'Memory management', 'Virtual memory', 'File systems', 'Disk scheduling']],
+    ['dbms', 'Database Management Systems', 'CS302', 4, 23, 21, 19, 4, ['ER modelling', 'Relational algebra', 'Normalisation', 'Transactions', 'Indexing & B+ trees', 'Recovery']],
+    ['cn', 'Computer Networks', 'CS303', 3, 4, null, 22, 1, ['Data link layer', 'Routing algorithms', 'TCP congestion control', 'DNS & HTTP', 'Network security']],
+    ['daa', 'Design & Analysis of Algorithms', 'CS304', 4, 21, 22, 25, 2, ['Divide & conquer', 'Greedy', 'Dynamic programming', 'Graph algorithms', 'NP-completeness']],
+    ['se', 'Software Engineering', 'CS305', 3, 20, null, 28, 0, ['SDLC models', 'Requirements & SRS', 'UML', 'Testing strategies']],
+    ['lab', 'Networks & DBMS Lab', 'CS351', 2, 23, 24, 12, 2, ['SQL practice set', 'Socket programming', 'Viva prep']],
   ];
   return seeds.map(([key, name, code, credits, mid, internals, days, done, topics]) => {
     const id = `demo-course-${key}`;
@@ -112,10 +112,10 @@ function demoCourses(today: ISODate): Course[] {
     return {
       id, name, code, credits, bosses,
       components: [
-        { id: `${id}-c-mid`, name: 'Mid-Sem', maxMarks: 30, weight: 30, scored: mid, scoredOn: addDays(today, -18) },
+        { id: `${id}-c-mid`, name: 'Mid-Sem', maxMarks: 25, weight: 25, scored: mid, scoredOn: addDays(today, -18) },
         internals === null
-          ? { id: `${id}-c-int`, name: 'Internals', maxMarks: 20, weight: 20, scored: null }
-          : { id: `${id}-c-int`, name: 'Internals', maxMarks: 20, weight: 20, scored: internals, scoredOn: addDays(today, -6) },
+          ? { id: `${id}-c-int`, name: 'Internals', maxMarks: 25, weight: 25, scored: null }
+          : { id: `${id}-c-int`, name: 'Internals', maxMarks: 25, weight: 25, scored: internals, scoredOn: addDays(today, -6) },
         { id: `${id}-c-end`, name: 'End-Sem', maxMarks: 100, weight: 50, scored: null },
       ],
     };

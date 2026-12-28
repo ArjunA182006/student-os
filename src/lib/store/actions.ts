@@ -147,8 +147,8 @@ function withScore(c: AssessmentComponent, scored: number | null, scoredOn: ISOD
   return { ...c, scored: Math.min(c.maxMarks, Math.max(0, scored)), scoredOn };
 }
 export const DEFAULT_COMPONENTS: readonly ComponentInput[] = [
-  { name: 'Mid-Sem', maxMarks: 30, weight: 30 },
-  { name: 'Internals', maxMarks: 20, weight: 20 },
+  { name: 'Mid-Sem', maxMarks: 25, weight: 25 },
+  { name: 'Internals', maxMarks: 25, weight: 25 },
   { name: 'End-Sem', maxMarks: 100, weight: 50 },
 ];
 
@@ -269,7 +269,7 @@ export const actionFns = {
     const target = p.target === null || !Number.isFinite(p.target) ? undefined : Math.max(0, p.target);
     return set(db, 'semesters', mapId(db.semesters, p.semesterId, (s) => (s.targetSgpa === target ? s : { ...s, targetSgpa: target })));
   },
-  /** Defaults: Mid-Sem 30 / Internals 20 / End-Sem 50, and a Mid-Sem and an End-Sem boss. */
+  /** Defaults: Mid-Sem 25 / Internals 25 / End-Sem 100 counted as half (50), and a Mid-Sem and an End-Sem boss. */
   addCourse(
     db: Database,
     p: {
