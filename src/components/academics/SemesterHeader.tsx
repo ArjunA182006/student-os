@@ -6,7 +6,7 @@ import { Button, Card, ConfirmDialog, IconButton, Input, Modal, Select } from '@
 import { computeSgpa, newId, useActions } from '@/lib/store';
 import type { GradeBand, Semester } from '@/lib/types';
 import { fmt, fmtTarget } from './helpers';
-import { SEMESTER_TEMPLATES, templateCredits, type SemesterTemplate } from './templates';
+import { LAB_BOSSES, LAB_COMPONENTS, SEMESTER_TEMPLATES, templateCredits, type SemesterTemplate } from './templates';
 
 function SemesterForm({ formId, initial, onSave }: { formId: string; initial: string; onSave: (name: string) => void }) {
   const [name, setName] = useState(initial);
@@ -37,7 +37,12 @@ export function SemesterDialog({
   const addFromTemplate = (t: SemesterTemplate) => {
     const semesterId = newId();
     actions.addSemester({ id: semesterId, name: t.name });
-    for (const c of t.courses) actions.addCourse({ semesterId, name: c.name, credits: c.credits });
+    for (const c of t.courses) {
+      actions.addCourse({
+        semesterId, name: c.name, credits: c.credits,
+        ...(c.lab ? { components: LAB_COMPONENTS, bosses: LAB_BOSSES } : {}),
+      });
+    }
     onClose();
   };
   return (
