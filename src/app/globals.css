@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0d12;
+  --color-card: #131722;
+  --color-raised: #1a1f2d;
+  --color-line: #1f2533;
+  --color-line-strong: #39425a;
+
+  --color-ink: #e8ebf4;
+  --color-muted: #a0a8bd;
+  --color-faint: #7d869e;
+
+  --color-int: #22d3ee;
+  --color-str: #fb7185;
+  --color-vit: #34d399;
+  --color-craft: #a78bfa;
+  --color-amber: #fbbf24;
+  --color-danger: #f87171;
+
+  /*
+   * Concentric radii: outer = inner + padding + border. Everything derives from the control
+   * (buttons, inputs, tiles), so change that one and the rest follow.
+   */
+  --radius-control: 0.5rem;
+  --radius-group: calc(var(--radius-control) + 0.25rem + 1px); /* p-1: tabs, segmented, notices */
+  --radius-row: calc(var(--radius-control) + 0.5rem + 1px); /* p-2: list rows with a button */
+  --radius-panel: calc(var(--radius-control) + 0.75rem + 1px); /* p-3 */
+  --radius-card: calc(var(--radius-control) + 1rem + 1px); /* p-4, and p-5 from sm (below) */
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  /* Height of the mobile bottom nav, including the phone's home-indicator area. */
+  --nav-height: calc(4rem + env(safe-area-inset-bottom));
+  /* Edge of a static surface, and the stronger one for surfaces that float over content. */
+  --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
+  --shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.13);
+}
+
+@media (width >= 40rem) {
+  :root {
+    --radius-card: calc(var(--radius-control) + 1.25rem + 1px);
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* The page behind an open dialog must not scroll. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  button:not(:disabled),
+  [role="button"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  /* The pressed state for every control, since the tap highlight above is off. */
+  :is(a[href], button:not(:disabled), summary, label:has(input:enabled)):active {
+    opacity: 0.7;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-int);
+    outline-offset: 2px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0.7;
+  }
+}
+
+/* Depth comes from a ring. Forced-colors mode drops shadows and draws the transparent border. */
+@utility surface {
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+}
+
+@utility surface-floating {
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border-hover);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+dialog[open] {
+  animation: sheet-in 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
